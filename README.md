@@ -4,9 +4,11 @@
 
 `generate_data.py` was run once and the output file `data/restaurants_raw.csv` was fingerprinted. These exact lines are in `outputs/fingerprint.txt`:
 
-restaurants_raw.csv rows = 1665
-sum of monthly_orders = 538485
-sum of price_for_two = 800700
+```
+restaurants_raw.csv rows = 1665 
+sum of monthly_orders = 538485. 
+sum of price_for_two = 800700.  
+```
 
 ## How to reproduce
 
