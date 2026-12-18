@@ -29,4 +29,4 @@ The North Star is the number of listed restaurants times the average orders per 
 
 ## Descriptive, predictive or prescriptive?
 
-This tree is **descriptive**: it states what happened in the current Tier-1 data and how the North Star is built from its parts. Part C adds analysis on top of it (statistical tests and regression) so that it can explain which factors are linked to orders and move toward predictive and prescriptive use.
+This tree is **descriptive**, because it states what happened in the current Tier-1 data and how the North Star is built from its parts, and Part C adds a weighted investment score with a weight-sensitivity check that turns it into a prescriptive recommendation of which cuisines to invest in.
