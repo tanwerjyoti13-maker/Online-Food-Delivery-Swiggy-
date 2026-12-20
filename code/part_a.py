@@ -1,7 +1,11 @@
+import sys
+sys.path.insert(0, ".")
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
+
+from helpers import load_csv, drop_exact_duplicates, count_distinct, fmt
 
 ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "data" / "restaurants_raw.csv"
@@ -9,33 +13,6 @@ OUT = ROOT / "outputs" / "part_a_results.txt"
 
 TIER1 = ["Mumbai", "Delhi", "Bengaluru", "Hyderabad",
          "Chennai", "Kolkata", "Pune", "Ahmedabad"]
-
-
-# ---------- helper functions ----------
-def load_csv(path):
-    """Read a CSV file into a DataFrame (row order exactly as in the file)."""
-    return pd.read_csv(path)
-
-
-def drop_exact_duplicates(df):
-    """Drop exact duplicate rows, keeping the FIRST occurrence and the original order."""
-    return df.drop_duplicates(keep="first")
-
-
-def count_distinct(series):
-    """Number of distinct non-blank values in a column."""
-    return int(series.dropna().nunique())
-
-
-def fmt(x):
-    """Integers as integers, floats with 4 decimals."""
-    if isinstance(x, (bool, np.bool_)):
-        return "yes" if x else "no"
-    if isinstance(x, (int, np.integer)):
-        return str(int(x))
-    if isinstance(x, (float, np.floating)):
-        return f"{float(x):.4f}"
-    return str(x)
 
 
 # ---------- text standardisers (used with .map) ----------
